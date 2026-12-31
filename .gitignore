@@ -1,0 +1,17 @@
+.state/
+node_modules/
+dist/
+
+# Staged copies of kit shared assets built into the CLI npm package
+kit/packages/cli/agents/
+kit/packages/cli/docs/
+kit/packages/cli/package-doc-map.json
+kit/packages/cli/README.md
+kit/packages/cli/schema.json
+scripts/kit.docs.schema.json
+
+# Local denylist for blocking private project terms before commit
+scripts/denylist/denylist.json
+
+# Temporary local release/changeset helper script
+scripts/release-helper.mjs

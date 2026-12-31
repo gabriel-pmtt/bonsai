@@ -1,0 +1,1 @@
+> **With `@bonsai-dev/react-query`:** prefetch `Result`-returning API reads with `prefetchApiQuery(queryClient, read)` instead of `queryClient.ensureQueryData(read)` so the cache stores the unwrapped payload expected by `useApiQuery`.

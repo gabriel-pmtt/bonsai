@@ -1,0 +1,66 @@
+{
+  "name": "@bonsai-dev/email",
+  "version": "0.2.0",
+  "description": "Provider-agnostic transactional email contracts, Amazon SES v2 transport, and React Email dispatcher.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabriel-pmtt/bonsai.git",
+    "directory": "kit/packages/typescript/email"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./ses": {
+      "types": "./dist/ses/index.d.ts",
+      "import": "./dist/ses/index.js",
+      "default": "./dist/ses/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "@bonsai-dev/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@react-email/render": ">=1.0.0",
+    "aws4fetch": ">=1.0.0",
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-email/render": {
+      "optional": true
+    },
+    "aws4fetch": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@react-email/render": "^2.3.2",
+    "@types/react": "^19.3.4",
+    "aws4fetch": "^1.0.20",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

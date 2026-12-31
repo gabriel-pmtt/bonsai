@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+exec node "$ROOT/scripts/denylist/check-denylist.mts" --commit-msg "$1"

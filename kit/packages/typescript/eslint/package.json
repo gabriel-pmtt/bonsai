@@ -1,0 +1,39 @@
+{
+  "name": "@bonsai-dev/eslint",
+  "version": "0.2.0",
+  "description": "Modular ESLint presets for TypeScript, React, TanStack Start, Expo, Drizzle, Redis, and 3-layer architecture.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabriel-pmtt/bonsai.git",
+    "directory": "kit/packages/typescript/eslint"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "pnpm docs:eslint",
+    "docs:eslint": "tsdown && node ../../../../scripts/generate-eslint-docs.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "eslint-plugin-perfectionist": "^5.14.0"
+  }
+}

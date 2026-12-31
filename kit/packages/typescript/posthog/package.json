@@ -1,0 +1,65 @@
+{
+  "name": "@bonsai-dev/posthog",
+  "version": "0.2.0",
+  "description": "Wide-event PostHog logger and error tracking helpers.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabriel-pmtt/bonsai.git",
+    "directory": "kit/packages/typescript/posthog"
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "bonsai-posthog-triage": "./dist/bin/posthog-triage.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node/index.js",
+      "default": "./dist/node/index.js"
+    },
+    "./expo": {
+      "types": "./dist/expo/index.d.ts",
+      "import": "./dist/expo/index.js",
+      "default": "./dist/expo/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "@bonsai-dev/observability": "workspace:*"
+  },
+  "peerDependencies": {
+    "expo-constants": ">=17.0.0",
+    "posthog-node": ">=6.0.0",
+    "posthog-react-native": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "expo-constants": {
+      "optional": true
+    },
+    "posthog-node": {
+      "optional": true
+    },
+    "posthog-react-native": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "posthog-node": "^6.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "include": ["src/**/*.ts", "../../agents/skills/feature/scripts/sync-ui.mts", "../../agents/skills/ui-design/scripts/mockups.mts", "tsdown.config.ts"]
+}

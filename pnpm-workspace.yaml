@@ -1,0 +1,7 @@
+packages:
+  - kit/packages/cli
+  - kit/packages/typescript/*
+
+allowBuilds:
+  esbuild: true
+  sharp: true

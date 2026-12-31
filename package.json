@@ -1,0 +1,30 @@
+{
+  "name": "bonsai-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter \"!@bonsai-dev/cli\" build && pnpm --filter \"@bonsai-dev/cli\" build",
+    "docs:eslint": "pnpm --filter @bonsai-dev/eslint docs:eslint",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "typecheck": "pnpm -r typecheck && pnpm typecheck:scripts && pnpm typecheck:tests",
+    "typecheck:scripts": "tsc -p scripts/tsconfig.json",
+    "typecheck:tests": "tsc -p tests/tsconfig.json",
+    "test": "pnpm -r --if-present test && vitest run tests",
+    "check:denylist": "node scripts/denylist/check-denylist.mts --staged",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && pnpm typecheck && pnpm lint && pnpm test && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "@bonsai-dev/eslint": "workspace:*",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.16.0",
+    "tsdown": "^0.15.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^3.1.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@bonsai-dev/cli",
+  "version": "0.3.1",
+  "description": "Project-agnostic engineering conventions, AI workflow skills, and sync CLI.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabriel-pmtt/bonsai.git",
+    "directory": "kit/packages/cli"
+  },
+  "bin": {
+    "bonsai": "dist/bin/bonsai.js"
+  },
+  "files": [
+    "agents",
+    "dist",
+    "docs",
+    "package-doc-map.json",
+    "README.md",
+    "schema.json"
+  ],
+  "scripts": {
+    "build": "tsdown && node ../../../scripts/stage-cli-assets.mts",
+    "stage-assets": "node ../../../scripts/stage-cli-assets.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  }
+}

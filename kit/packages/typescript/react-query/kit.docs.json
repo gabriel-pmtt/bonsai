@@ -1,0 +1,4 @@
+{
+  "$schema": "../../../../scripts/kit.docs.schema.json",
+  "docs": ["typescript/react"]
+}

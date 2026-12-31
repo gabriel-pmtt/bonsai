@@ -1,0 +1,11 @@
+{
+  "gate-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "pnpm bonsai gate-guard --harness=antigravity",
+        "timeout": 400
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@bonsai-dev/r2",
+  "version": "0.2.0",
+  "description": "Cloudflare R2 upload, promotion, deletion, and public URL helpers.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabriel-pmtt/bonsai.git",
+    "directory": "kit/packages/typescript/r2"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src"
+  },
+  "peerDependencies": {
+    "aws4fetch": ">=1.0.0",
+    "nanoid": ">=5.0.0"
+  },
+  "devDependencies": {
+    "aws4fetch": "^1.0.20",
+    "nanoid": "^5.1.5"
+  }
+}

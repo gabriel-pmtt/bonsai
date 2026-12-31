@@ -1,0 +1,8 @@
+{
+  "react": ["typescript/react"],
+  "expo": ["typescript/react", "typescript/expo"],
+  "@tanstack/react-start": ["typescript/react", "typescript/tanstack-start", "typescript/node/architecture.md"],
+  "@trpc/server": ["typescript/node/architecture.md", "typescript/node/trpc.md"],
+  "drizzle-orm": ["database/postgres", "typescript/drizzle"],
+  "@upstash/redis": ["database/redis", "typescript/redis"]
+}
