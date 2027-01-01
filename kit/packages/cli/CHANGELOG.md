@@ -1,5 +1,11 @@
 # @bonsai-dev/cli
 
+## 0.3.2
+
+### Patch Changes
+
+- Use a cleaner, scannable heading and per-file bullet layout for `bonsai-align` audit reports.
+
 ## 0.3.1
 
 ### Patch Changes
