@@ -1,5 +1,11 @@
 # @bonsai-dev/cli
 
+## 0.3.4
+
+### Patch Changes
+
+- Lead `bonsai-align` audit item headings with a category prefix and require a final `Proposal:` bullet on every finding.
+
 ## 0.3.3
 
 ### Patch Changes
