@@ -1,5 +1,11 @@
 # @bonsai-dev/cli
 
+## 0.3.3
+
+### Patch Changes
+
+- The TypeScript conventions now explain how to type-check with TypeScript 7 while `typescript-eslint` keeps using TypeScript 6.
+
 ## 0.3.2
 
 ### Patch Changes
