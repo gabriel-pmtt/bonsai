@@ -40,6 +40,22 @@ Inspect every file in scope (never sample 1–2 files; when the user asks to aud
 ## 3. Report and wait
 
 - **Zero findings is a good result:** if all checks pass and no P0/P1 findings (or P2 when explicitly requested) clear the bar above, reply with a single line (`No P0/P1 issues found.`) and stop. Never invent nitpicks or downgrade P2 items into P1 to fill a report.
-- Otherwise, post a short, globally numbered vertical list (`1`, `2`, `3`, …) in the user's language, ordered P0 → P1 (→ P2 if requested) — and within the same severity, list published packages (`kit/packages/**`) first, then `scripts/`, then `kit/docs/` and `kit/agents/` — with no wide tables. Start every item with a bold severity + scope/package + category tag (e.g. `**[P0 · core · Bug fix]**`, `**[P1 · cli · Bug fix]**`, `**[P1 · kit/docs · Broken consumer links]**`, `**[P1 · kit/agents · Contradiction]**`, `**[P1 · scripts · Package ↔ doc drift]**`), so the user immediately sees whether the item belongs to a published package, docs, skills, or internal tooling. Follow with: **Location** (clickable link — both links for contradictions), **Problem** (1 sentence with concrete evidence), and **Proposal** (1 sentence).
+- Otherwise, write a scannable report in the user's language (no wide tables, no `[P0]`/`[P1]`/`[P2]` item prefixes, and no `Location:`/`Problem:`/`Proposal:` labels). Structure the output as:
+  - A top-level `#` heading and `## P0` / `## P1` (plus `## P2` only when explicitly requested) section headings; omit empty sections. Within each severity, list published packages (`kit/packages/**`) first, then `scripts/`, then `kit/docs/` and `kit/agents/`.
+  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <plain-English title> (<scope>)` (e.g. `(core)`, `(cli)`, `(scripts)`, `(kit/docs)`, `(kit/agents)`), followed by a blank line and a 1-sentence plain summary of what is wrong and what it should do instead.
+  - One bullet per affected location with a short label and clickable `path:line` link (include **both** locations for contradictions).
+
+  ```markdown
+  # Bonsai Repo Audit
+
+  ## P1
+
+  #### 1. Synced hook guide contradicts CLI install behavior (kit/docs)
+
+  Update the guide to match `pnpm bonsai install-hook` instead of instructing users to edit `.git/hooks/` manually.
+
+  - Guide — `kit/docs/core/setup.md:34`
+  - CLI command — `kit/packages/cli/src/bin/commands/install-hook.ts:18`
+  ```
 
 Stop and let the user pick which numbers to apply or discuss one by one.
