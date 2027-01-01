@@ -56,9 +56,25 @@ Flag an issue **only** with concrete file-backed evidence, classified into two c
 ## 3. Report & next step
 
 - **Zero findings:** if all checks pass and nothing clears the evidence bar above, reply with `✅ Project aligns with docs/bonsai/ — 0 findings.` and stop. Never invent nitpicks.
-- **In `audit` mode:** order findings **P0 first, then P1**, in a concise, globally numbered vertical list (`1`, `2`, `3`, …) in the user's language (no wide tables). For each item include:
-  - **Severity & Rule:** `[P0]` or `[P1]` + doc or skill link with line and verbatim quoted rule (`<doc-or-skill>:<line> "<quote>"`).
-  - **Evidence:** exact count + complete list of affected file paths.
-  - **Proposal:** 1-sentence fix direction.
+- **In `audit` mode:** write a scannable report in the user's language (no wide tables, no `[P0]`/`[P1]` item prefixes, no `Evidence:`/`Proposal:` labels, and no pasted verbatim rule quotes). Keep verbatim quote verification strictly as an internal check (step 2 — drop any finding whose quote does not match word-for-word). Structure the output as:
+  - A top-level `#` heading and `## P0` / `## P1` section headings (P0 first, then P1; omit empty sections).
+  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <plain-English title>`, followed by a blank line and an optional 1-sentence plain summary of what is wrong and what it should do instead.
+  - One bullet per affected file with a short label and `path:line` link (add `→ target` for moves/renames) — list **every** affected file (never "and a few others").
+  - A single clean last bullet for the rule reference: `Rule: <doc-or-skill>:<line>`.
+
+  ```markdown
+  # Bonsai Audit
+
+  ## P0
+
+  #### 1. Shared schema imported from a feature module
+
+  Move the shared order schema into the shared layer instead of importing across feature boundaries.
+
+  - Orders router — `src/features/orders/router.ts:14`
+  - Shared schema — `src/features/items/order.schema.ts:1` → `src/shared/schemas/order.schema.ts`
+  - Rule: `docs/bonsai/architecture.md:42`
+  ```
+
   - End by asking which numbers the user wants to fix (via `bonsai-align` in `align` mode) or record as intentional exceptions in `docs/bonsai/rejected.md`, then stop.
 - **In `align` mode:** proceed directly to [migration.md](references/migration.md) using the closed inventory.
