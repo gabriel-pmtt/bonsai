@@ -6,6 +6,7 @@ export default defineConfig([
     clean: true,
     outDir: "dist",
     format: ["esm"],
+    fixedExtension: false,
     entry: {
       index: "src/index.ts",
       "node/index": "src/node/index.ts",
@@ -17,6 +18,7 @@ export default defineConfig([
     clean: false,
     outDir: "dist",
     format: ["esm"],
+    fixedExtension: false,
     entry: {
       "bin/posthog-triage": "src/bin/cli.ts",
     },

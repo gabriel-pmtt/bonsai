@@ -5,6 +5,7 @@ export default defineConfig({
   clean: true,
   outDir: "dist",
   format: ["esm"],
+  fixedExtension: false,
   entry: {
     "bin/bonsai": "src/bin/bonsai.ts",
   },

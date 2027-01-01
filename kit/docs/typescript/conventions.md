@@ -18,4 +18,15 @@ type CreateOrderInput = z.output<typeof CreateOrderSchema>;
 type CreateOrderInput = { itemId: string; quantity: number };
 ```
 
+## TypeScript 7 alongside 6
+
+`typescript-eslint` needs TypeScript 6 or older installed as `typescript`. To type-check with TypeScript 7, install it side by side under an alias, in every package that runs `tsc`:
+
+```json
+"typescript": "^6.0.3",
+"@typescript/native": "npm:typescript@^7.1.2"
+```
+
+Both packages ship a `tsc` binary, so confirm with `pnpm exec tsc --version` that 7 is the one that runs. Projects without `typescript-eslint` can install 7 directly as `typescript`, once their other tools accept it.
+
 <!-- @include ./_blocks/bonsai-core.md when pkg:@bonsai-dev/core -->

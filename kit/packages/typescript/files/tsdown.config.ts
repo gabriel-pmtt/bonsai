@@ -5,6 +5,7 @@ export default defineConfig({
   clean: true,
   outDir: "dist",
   format: ["esm"],
+  fixedExtension: false,
   entry: {
     index: "src/index.ts",
     "server/index": "src/server/index.ts",
