@@ -1,6 +1,6 @@
 # CI/CD (GitHub Actions)
 
-Opt-in two-workflow pattern for TypeScript web + Expo mobile monorepos on GitHub Actions: fast, deterministic checks on every pull request, and heavier E2E suites gated to production-branch PRs, an explicit `e2e` label, or manual dispatch. Both workflows default to standard GitHub-hosted `runs-on: ubuntu-latest` (free tier, KVM supported for x86_64 Android emulators) so they work out of the box on personal accounts and GitHub Organizations alike. For what tests to write and when to run them locally, see [testing.md](../testing.md).
+Opt-in two-workflow pattern for TypeScript web + Expo mobile monorepos on GitHub Actions: fast, deterministic checks on every pull request, and heavier E2E suites running by default on pull requests (with an opt-out `skip-e2e` label on non-production PRs) or via manual dispatch. Both workflows default to standard GitHub-hosted `runs-on: ubuntu-latest` (free tier, KVM supported for x86_64 Android emulators) so they work out of the box on personal accounts and GitHub Organizations alike. For what tests to write and when to run them locally, see [testing.md](../testing.md).
 
 ## 1. Fast PR checks (`.github/workflows/ci.yml`)
 
@@ -43,14 +43,16 @@ jobs:
 
 ## 2. E2E workflow (`.github/workflows/e2e.yml`)
 
-Runs heavier full-stack web/mobile E2E suites only when needed — on PRs targeting the production branch (`main`/`master`), PRs labeled `e2e`, or manual `workflow_dispatch`:
+Runs heavier full-stack web/mobile E2E suites by default on pull requests, with an opt-out `skip-e2e` label or manual `workflow_dispatch`:
 
-- **Explicit `if:` guard on `labeled`:** GitHub Actions fires `pull_request` (`types: [labeled]`) for *any* label added to a PR. Guard the job so unrelated labels never trigger E2E:
+- **Production PRs always run E2E:** PRs targeting the production branch (`main`/`master`) always run E2E, ignoring `skip-e2e`.
+- **Opt-out `skip-e2e` on other PRs:** all other PRs run E2E by default unless labeled `skip-e2e`; removing `skip-e2e` triggers E2E via `unlabeled`.
+- **Why `unlabeled` (opt-out) over `labeled` (opt-in):** listening to `unlabeled` avoids GitHub's `opened` + `labeled` double-trigger when a PR is created with labels already attached, and the `if:` guard ensures unrelated labels never trigger E2E.
 
 ```yaml
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, unlabeled]
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,8 +63,9 @@ jobs:
   e2e:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'e2e') ||
-      (github.event_name == 'pull_request' && github.event.action != 'labeled' && (github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'e2e')))
+      (github.event.pull_request.base.ref == 'main' && github.event.action != 'unlabeled') ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'skip-e2e' && github.event.pull_request.base.ref != 'main') ||
+      (github.event.action != 'unlabeled' && !contains(github.event.pull_request.labels.*.name, 'skip-e2e'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     services:
