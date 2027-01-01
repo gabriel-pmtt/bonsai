@@ -42,7 +42,7 @@ Inspect every file in scope (never sample 1–2 files; when the user asks to aud
 - **Zero findings is a good result:** if all checks pass and no P0/P1 findings (or P2 when explicitly requested) clear the bar above, reply with a single line (`No P0/P1 issues found.`) and stop. Never invent nitpicks or downgrade P2 items into P1 to fill a report.
 - Otherwise, write a scannable report in the user's language (no wide tables, no `[P0]`/`[P1]`/`[P2]` item prefixes, and no `Location:`/`Problem:`/`Proposal:` labels). Structure the output as:
   - A top-level `#` heading and `## P0` / `## P1` (plus `## P2` only when explicitly requested) section headings; omit empty sections. Within each severity, list published packages (`kit/packages/**`) first, then `scripts/`, then `kit/docs/` and `kit/agents/`.
-  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <plain-English title> (<scope>)` (e.g. `(core)`, `(cli)`, `(scripts)`, `(kit/docs)`, `(kit/agents)`), followed by a blank line and a 1-sentence plain summary of what is wrong and what it should do instead.
+  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <Category> — <plain-English title> (<scope>)` (e.g. `Bug fix`, `Security`, `Contradiction`, `Doc drift`, `Leak`, `Anti-pattern`, `Simplification`; scopes like `(core)`, `(cli)`, `(scripts)`, `(kit/docs)`, `(kit/agents)`), followed by a blank line and a 1-sentence plain summary of what is wrong and what it should do instead.
   - One bullet per affected location with a short label and clickable `path:line` link (include **both** locations for contradictions).
 
   ```markdown
@@ -50,7 +50,7 @@ Inspect every file in scope (never sample 1–2 files; when the user asks to aud
 
   ## P1
 
-  #### 1. Synced hook guide contradicts CLI install behavior (kit/docs)
+  #### 1. Contradiction — Synced hook guide contradicts CLI install behavior (kit/docs)
 
   Update the guide to match `pnpm bonsai install-hook` instead of instructing users to edit `.git/hooks/` manually.
 

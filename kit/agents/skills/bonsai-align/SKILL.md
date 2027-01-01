@@ -58,7 +58,7 @@ Flag an issue **only** with concrete file-backed evidence, classified into two c
 - **Zero findings:** if all checks pass and nothing clears the evidence bar above, reply with `✅ Project aligns with docs/bonsai/ — 0 findings.` and stop. Never invent nitpicks.
 - **In `audit` mode:** write a scannable report in the user's language (no wide tables, no `[P0]`/`[P1]` item prefixes, no `Evidence:`/`Proposal:` labels, and no pasted verbatim rule quotes). Keep verbatim quote verification strictly as an internal check (step 2 — drop any finding whose quote does not match word-for-word). Structure the output as:
   - A top-level `#` heading and `## P0` / `## P1` section headings (P0 first, then P1; omit empty sections).
-  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <plain-English title>`, followed by a blank line and an optional 1-sentence plain summary of what is wrong and what it should do instead.
+  - Globally numbered items (`1`, `2`, `3`, …) using `#### N. <Category> — <plain-English title>` (e.g. `Boundary`, `Wiring`, `Contract`, `Artifact`, `Security`), followed by a blank line and an optional 1-sentence plain summary of what is wrong and what it should do instead.
   - One bullet per affected file with a short label and `path:line` link (add `→ target` for moves/renames) — list **every** affected file (never "and a few others").
   - A single clean last bullet for the rule reference: `Rule: <doc-or-skill>:<line>`.
 
@@ -67,7 +67,7 @@ Flag an issue **only** with concrete file-backed evidence, classified into two c
 
   ## P0
 
-  #### 1. Shared schema imported from a feature module
+  #### 1. Boundary — Shared schema imported from a feature module
 
   Move the shared order schema into the shared layer instead of importing across feature boundaries.
 
